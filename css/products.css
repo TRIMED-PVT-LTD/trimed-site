@@ -29,7 +29,7 @@ body.hh .p-nav{top:0}
 .p-cat{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0;border-radius:24px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);scroll-margin-top:140px}
 .p-cat[hidden]{display:none}
 .p-im{position:relative;display:block;min-height:280px;background:radial-gradient(120% 95% at 50% 28%,#fff 0%,#f2f4f8 58%,#e3e7f0 100%)}
-.p-im img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;filter:var(--shd);transition:transform .8s var(--e)}
+.p-im img{position:absolute;inset:5%;width:90%;height:90%;object-fit:contain;transition:transform .8s var(--e)}
 .p-im:hover img{transform:translateY(-6px) scale(1.03)}
 .p-im .p-no{position:absolute;left:18px;top:16px;font-size:13px;font-weight:600;color:var(--mute);z-index:1}
 .p-tx{padding:clamp(20px,2.4vw,34px);display:flex;flex-direction:column}
@@ -103,3 +103,5 @@ body.hh .p-nav{top:0}
 .p-more{min-height:40px;display:inline-flex;align-items:center}
 @media(max-width:440px){.p-btns{flex-direction:column}.p-btns .btn{width:100%;justify-content:center}}
 .p-tip[hidden],.p-res[hidden],.p-none[hidden]{display:none}
+
+.p-hero h1 em{color:#d96a00}
