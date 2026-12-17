@@ -133,8 +133,8 @@ html:not(.js) .pl,.pl.gone{display:none}
 .vt{position:absolute;border-radius:20px;overflow:hidden;background:var(--deep);box-shadow:0 40px 70px -30px rgba(14,20,51,.55),0 0 0 1px rgba(255,255,255,.4);z-index:1;transition:transform .9s var(--e)}
 .vt video{position:absolute;top:-17%;left:0;width:100%;height:122%;object-fit:cover}
 .vt::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(14,20,51,.7));pointer-events:none}
-.vt.a{right:12%;top:0;height:92%;aspect-ratio:9/16;animation:vtIn 1.3s calc(var(--d0) + .45s) var(--e) both}
-.vt.b{left:0;bottom:0;height:60%;aspect-ratio:9/16;z-index:2;animation:vtIn 1.3s calc(var(--d0) + .6s) var(--e) both}
+.vt.a{right:5%;top:0;height:92%;aspect-ratio:9/16;z-index:2;animation:vtIn 1.3s calc(var(--d0) + .45s) var(--e) both}
+.vt.b{left:0;bottom:0;height:60%;aspect-ratio:9/16;z-index:1;animation:vtIn 1.3s calc(var(--d0) + .6s) var(--e) both}
 @keyframes vtIn{from{clip-path:inset(100% 0 0 0 round 20px);translate:0 70px}to{clip-path:inset(0 0 0 0 round 20px);translate:0 0}}
 .vt.a span.c{top:14px;bottom:auto;left:auto;right:16px;text-align:right}
 .vt.a::after{background:linear-gradient(0deg,transparent 70%,rgba(14,20,51,.55))}
@@ -155,10 +155,10 @@ html:not(.js) .pl,.pl.gone{display:none}
 @media(max-width:980px){
  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:104px;padding-bottom:40px;gap:32px}
  .hero h1{font-size:clamp(42px,9vw,72px)}
- .stg{--h:auto;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .stg{--h:auto;height:auto;display:grid;grid-template-columns:1.5fr 1fr;align-items:end;gap:12px}
  .stg::before,.stg::after,.yr{display:none}
  .vt.a,.vt.b{position:relative;inset:auto;height:auto;aspect-ratio:4/5;width:auto}
- .bdg{right:10px;bottom:10px;padding:10px 12px 10px 10px;gap:10px}
+ .bdg{right:auto;left:10px;bottom:10px;padding:10px 12px 10px 10px;gap:10px}
  .bdg i{width:30px;height:30px;border-radius:9px}.bdg i svg{width:15px;height:15px}
  .bdg b{font-size:13px;line-height:1.2}.bdg span{display:block;font-size:11px;line-height:1.25}
  .hero ul.ce{overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}.hero ul.ce::-webkit-scrollbar{display:none}
@@ -729,3 +729,4 @@ h1 em,h2 em{color:#e57200}
 .cx li span{color:var(--mute);font-size:13px}
 
 @media(max-width:860px){.cx{padding:16px}.cx ul{gap:8px}.cx li{padding:8px 13px}}
+@media(min-width:861px) and (max-width:1180px){.vt.a{right:0}}
