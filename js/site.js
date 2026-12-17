@@ -19,7 +19,7 @@ if(!$('fl5').dataset.pre)$('fl5').innerHTML=reels.map((r,i)=>`<button type="butt
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,wideQ=matchMedia('(min-width:981px)');
 const vio=new IntersectionObserver(es=>es.forEach(en=>{const v=en.target;if(en.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;if(!(fine&&v.closest('.reel')))v.play().catch(()=>{})}else v.pause()}),{threshold:.3});
 document.querySelectorAll('.hvv').forEach(v=>vio.observe(v));
-const fv=$('mv');let mvi=1;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){fv.src=fv.dataset.src;vio.observe(fv);o.disconnect()}},{rootMargin:'400px'}).observe(fv);
+const fv=$('mv');let mvi=0;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){fv.src=fv.dataset.src;vio.observe(fv);o.disconnect()}},{rootMargin:'400px'}).observe(fv);
 const pick=i=>{mvi=i;fv.src=`video/preview/plant-${i+1}.mp4`;fv.poster=`video/plant-${i+1}.webp`;fv.play().catch(()=>{});$('mvt').textContent=reels[i][0];document.querySelectorAll('#fl5 button').forEach((b,k)=>b.classList.toggle('on',k===i))};
 $('fl5').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.i);if(matchMedia('(max-width:900px)').matches){const r=$('pv2').getBoundingClientRect();scrollTo({top:scrollY+r.top-80,behavior:'smooth'})}});
 const lb=$('lb'),lbV=$('lbV');let lbi=0;
