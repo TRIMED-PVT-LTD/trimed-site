@@ -702,8 +702,8 @@ a,button{-webkit-tap-highlight-color:rgba(41,55,134,.12)}
 .hs::before{inset:-12px}
 
 /* accessibility: readable contrast */
-.stm .x{opacity:.58}
-.lab b{color:#c25e00}
+.js .stm .x{opacity:.56}
+.lab b{color:#a65000}
 h1 em,h2 em{color:#e57200}
 /* visible FAQ */
 .faq{background:var(--soft)}
