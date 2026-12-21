@@ -4,11 +4,11 @@ const $=id=>document.getElementById(id);
 const top=$('top'),bur=$('burger'),prog=$('prog'),fc=$('fcta');
 const fh=new Set();
 let ly=0,tk=false;
+const setHide=v=>{if(v===setHide.v)return;setHide.v=v;top.classList.toggle('hide',v);document.body.classList.toggle('hh',v)};
 const onS=()=>{tk=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  if(prog)prog.style.transform=`scaleX(${h>0?y/h:0})`;
- top.classList.toggle('solid',y>20);
- if(!top.classList.contains('open'))top.classList.toggle('hide',y>ly+4&&y>300);if(Math.abs(y-ly)>4)ly=y;
- document.body.classList.toggle('hh',top.classList.contains('hide'));
+ if((y>20)!==onS.s){onS.s=y>20;top.classList.toggle('solid',onS.s)}
+ {const d=y-ly;ly=y;if(top.classList.contains('open')||y<300)onS.a=0,setHide(false);else{onS.a=(Math.sign(d)===Math.sign(onS.a||0)?onS.a:0)+d;if(onS.a>60)setHide(true);else if(onS.a<-24)setHide(false)}}
  if(fc)fc.classList.toggle('on',y>innerHeight*.6&&!fh.size&&!top.classList.contains('open'));
  spy()};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});
@@ -40,7 +40,7 @@ films.forEach((f,i)=>f.addEventListener('click',()=>openLb(i)));
 if(lb){$('lbX').addEventListener('click',closeLb);$('lbN').addEventListener('click',()=>openLb(lbi+1));$('lbP').addEventListener('click',()=>openLb(lbi-1));lb.addEventListener('click',e=>{if(e.target===lb)closeLb()})}
 /* films: first row only until "Show all" */
 const gfl=$('gfl'),gflb=$('gflb');
-if(gfl&&gflb)gflb.addEventListener('click',()=>{const o=gfl.classList.toggle('cl');gflb.setAttribute('aria-expanded',!o);gflb.firstChild.textContent=o?'Show all 8 films':'Show fewer films';gflb.classList.toggle('up',!o);
+if(gfl&&gflb)gflb.addEventListener('click',()=>{const o=gfl.classList.toggle('fcol');gflb.setAttribute('aria-expanded',!o);gflb.firstChild.textContent=o?'Show all 8 films':'Show fewer films';gflb.classList.toggle('up',!o);
  if(!o)gfl.querySelectorAll('.g-film').forEach((f,i)=>{if(i>3){f.classList.add('in');const v=f.querySelector('video');if(v)vio.observe(v)}});else gfl.scrollIntoView({block:'nearest'})});
 /* image viewer: elements with data-img, grouped by data-g */
 const iv=$('giv');let set=[],si=0;

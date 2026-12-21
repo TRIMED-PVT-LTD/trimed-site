@@ -317,12 +317,12 @@
 .g-cert h3,.g-card h3,.g-show h3,.g-steps b{overflow-wrap:anywhere;hyphens:auto}
 .g-vis.ct img{padding:5% 6% 21%}
 /* films: show the first row, then "Show all" */
-.g-films.cl .g-film:nth-child(n+5){display:none}
+.g-films.fcol .g-film:nth-child(n+5){display:none}
 .g-flm{display:flex;justify-content:center;margin-top:22px}
 .g-flm .btn{gap:10px}
 .g-flm .btn svg{transition:transform .35s var(--e)}
 .g-flm .btn.up svg{transform:rotate(180deg)}
-@media(max-width:600px){.g-films.cl .g-film:nth-child(n+5){display:none}}
+@media(max-width:600px){.g-films.fcol .g-film:nth-child(n+5){display:none}}
 /* quality checkpoints card (replaces the photo) */
 .g-qcard{background:var(--navy);color:#fff;border-radius:28px;padding:clamp(24px,3vw,36px);position:relative;overflow:hidden}
 .g-qcard::after{content:"";position:absolute;right:-30%;top:-40%;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,132,0,.22),transparent 62%);pointer-events:none}
@@ -350,3 +350,4 @@
 #tm figcaption .g-im{color:#fff;position:relative;z-index:2}#tm figcaption .g-im i{background:rgba(255,255,255,.16);color:#fff}
 @media(max-width:600px){.g-mail{font-size:12.5px;align-items:flex-start;flex-wrap:wrap}.g-mail::before{margin-top:2px}}
 @media(min-width:861px){.ld2 .ph::after{background:linear-gradient(180deg,transparent 30%,rgba(14,20,51,.6) 58%,rgba(14,20,51,.95))!important}}
+@media(max-width:860px){#tm figcaption .g-mail{color:var(--navy)}#tm figcaption .g-mail:hover{color:#c05a00}#tm figcaption .g-im{color:var(--navy)}#tm figcaption .g-im i{background:rgba(41,55,134,.08);color:var(--navy)}}

@@ -21,3 +21,6 @@ function upd(){tk=false;const h=document.documentElement.scrollHeight-innerHeigh
  pg.style.strokeDashoffset=L*(1-p);b.classList.toggle('on',scrollY>innerHeight*1.2&&!footIn)}
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
 })();
+
+/* pause looping animations while they are off screen */
+(()=>{if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));document.querySelectorAll('.mq,.g-logos,.spin,.hs,.hf,.g-vis').forEach(el=>io.observe(el))})();
