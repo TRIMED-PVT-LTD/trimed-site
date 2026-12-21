@@ -45,6 +45,28 @@
     <image:image><image:loc>https://trimed-ltd.com/img/products/post-mortem.webp</image:loc></image:image>
     <image:image><image:loc>https://trimed-ltd.com/img/products/sterilization-baskets.webp</image:loc></image:image>
   </url>
+  <url><loc>https://trimed-ltd.com/instruments</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/kerrison-rongeur.webp</image:loc></image:image>
+    <image:image><image:loc>https://trimed-ltd.com/img/products/general.webp</image:loc></image:image>
+    <image:image><image:loc>https://trimed-ltd.com/img/systems/chest-spreader.webp</image:loc></image:image>
+    <image:image><image:loc>https://trimed-ltd.com/img/products/vats.webp</image:loc></image:image>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/bone-cutter.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://trimed-ltd.com/kerrison-rongeurs</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/kerrison-rongeur.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://trimed-ltd.com/needle-holders-tungsten-carbide</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://trimed-ltd.com/img/products/general.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://trimed-ltd.com/rib-spreaders</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://trimed-ltd.com/img/systems/chest-spreader.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://trimed-ltd.com/vats-instruments</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://trimed-ltd.com/img/products/vats.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://trimed-ltd.com/bone-rib-shears</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/bone-cutter.webp</image:loc></image:image>
+  </url>
   <url><loc>https://trimed-ltd.com/manufacturing</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority>
     <image:image><image:loc>https://trimed-ltd.com/img/systems/cervical-retractor.webp</image:loc></image:image>
     <image:image><image:loc>https://trimed-ltd.com/img/systems/chest-spreader.webp</image:loc></image:image>
