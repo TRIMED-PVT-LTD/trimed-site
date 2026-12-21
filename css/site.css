@@ -813,3 +813,12 @@ picture.pi{display:contents}
 .fdr b{display:block;font-size:15.5px;font-weight:600;color:var(--navy)}
 .fdr span{font-size:13px;color:var(--mute)}
 .fdr img{object-position:50% 40%}
+/* cookie banner (js/consent.js) */
+.ckb{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;max-width:520px;padding:16px 18px;border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(41,55,134,.1),0 26px 60px -24px rgba(14,20,51,.5);transform:translateY(30px);opacity:0;transition:transform .45s var(--e),opacity .35s}
+.ckb.on{transform:none;opacity:1}
+.ckb p{flex:1 1 260px;margin:0;font-size:14px;line-height:1.5;color:var(--mute)}
+.ckb p b{display:block;color:var(--navy);font-size:15px;margin-bottom:2px}
+.ckb p a{color:var(--navy);font-weight:600}
+.ckb-a{display:flex;gap:8px}
+.ckb .btn{min-height:42px;padding:0 18px;font-size:14px}
+@media(max-width:600px){.ckb{left:10px;right:10px;bottom:84px;max-width:none}.ckb-a{width:100%}.ckb-a .btn{flex:1;justify-content:center}}
