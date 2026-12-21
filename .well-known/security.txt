@@ -1,0 +1,7 @@
+# Security contact for trimed-ltd.com (TRIMED (PRIVATE) LIMITED)
+# Report security problems with this website, or emails and websites that pretend to be Trimed.
+Contact: mailto:info@trimed-ltd.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, ur
+Canonical: https://trimed-ltd.com/.well-known/security.txt
+Policy: https://trimed-ltd.com/legal-notice#fraud
