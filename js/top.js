@@ -24,3 +24,5 @@ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{pas
 
 /* pause looping animations while they are off screen */
 (()=>{if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)));document.querySelectorAll('.mq,.g-logos,.spin,.hs,.hf,.g-vis').forEach(el=>io.observe(el))})();
+/* start loading images well before they scroll into view, so they are ready when seen */
+(()=>{if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.loading='eager';io.unobserve(e.target)}}),{rootMargin:'1600px 0px'});document.querySelectorAll('img[loading="lazy"]').forEach(i=>io.observe(i))})();

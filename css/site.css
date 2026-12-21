@@ -781,3 +781,30 @@ h1 em,h2 em{color:#e57200}
 @media(max-width:980px){.cap,.hf .lv,.hch{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.top .cap{background:rgba(255,255,255,.97)}.hch{background:#fff}}
 @media(max-width:600px){.hf video{transition:opacity .8s var(--e);transform:none!important}}
 @media(max-width:1260px){.menu a{padding:10px 12px}}
+picture.pi{display:contents}
+.js .syr .fig.cl{transition-duration:.8s}.js .syr .fig.cl img{transition-duration:.9s}
+/* quote section: directors on the side */
+.drs{margin-top:28px;display:grid;gap:8px;max-width:460px}
+.drh{font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.dr{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-radius:18px;background:#fff;color:var(--navy);text-decoration:none;box-shadow:inset 0 0 0 1px rgba(41,55,134,.1);transition:box-shadow .3s,transform .3s var(--e)}
+.dr:hover{transform:translateX(4px);box-shadow:inset 0 0 0 1.5px var(--org),0 14px 30px -20px rgba(14,20,51,.4)}
+.dr img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:var(--soft)}
+.dr span{display:grid;min-width:0;flex:1;line-height:1.3}
+.dr b{font-size:15px;font-weight:600}
+.dr small{font-size:12.5px;color:var(--org);font-weight:600}
+.dr em{font-style:normal;font-size:13px;color:var(--mute)}
+.dr i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);transition:background .3s,color .3s}
+.dr i svg{width:13px;height:13px}
+.dr:hover i{background:var(--org);color:#1a0d00}
+/* home manufacturing block: video stays in view, compact list with thumbnails */
+.mfx .g{align-items:start}
+@media(min-width:901px){.pv2{position:sticky;top:96px;aspect-ratio:4/5;max-height:calc(100vh - 120px);margin-top:8px}}
+.fl5 button{grid-template-columns:28px 56px minmax(0,1fr) auto;gap:14px;padding:10px 4px}
+.fl5 .th{width:56px;height:56px;border-radius:14px;object-fit:cover;opacity:.55;filter:saturate(.6);transition:opacity .35s,filter .35s,transform .45s var(--e)}
+.fl5 button:hover .th{opacity:.85}
+.fl5 button.on .th{opacity:1;filter:none;transform:scale(1.04);box-shadow:0 0 0 2px var(--org)}
+.fl5 span.d{max-height:0;opacity:0;overflow:hidden;transition:max-height .45s var(--e),opacity .35s,margin .35s}
+.fl5 button.on span.d,.fl5 button:hover span.d{max-height:44px;opacity:1;margin-top:3px}
+.fl5 b{font-size:16px}
+@media(max-width:900px){.fl5 button{grid-template-columns:24px 44px minmax(0,1fr) auto;gap:12px;padding:8px 2px}.fl5 .th{width:44px;height:44px;border-radius:11px}.fl5 button.on span.d{display:block}}
+.mfx{overflow:clip}
