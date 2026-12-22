@@ -6,8 +6,8 @@ const top=$('top'),bur=$('burger'),prog=$('prog');
 let ly=0,tk=false;
 const onS=()=>{tk=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
  if(prog)prog.style.transform=`scaleX(${h>0?y/h:0})`;
- top.classList.toggle('solid',y>20);
- if(!top.classList.contains('open'))top.classList.toggle('hide',y>ly+4&&y>300);if(Math.abs(y-ly)>4)ly=y;document.body.classList.toggle('hh',top.classList.contains('hide'));
+ if((y>20)!==onS.s){onS.s=y>20;top.classList.toggle('solid',onS.s)}
+ {const d=y-ly;ly=y;const hd=v=>{if(v!==onS.h){onS.h=v;top.classList.toggle('hide',v);document.body.classList.toggle('hh',v)}};if(top.classList.contains('open')||y<300){onS.a=0;hd(false)}else{onS.a=(Math.sign(d)===Math.sign(onS.a||0)?onS.a:0)+d;if(onS.a>60)hd(true);else if(onS.a<-24)hd(false)}}
  const f=$('fcta');if(f)f.classList.toggle('on',y>innerHeight*.6&&!fh.size&&!top.classList.contains('open'));
  spy()};
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});
@@ -58,14 +58,14 @@ const findInstr=(words,nums)=>{if(!DB)return[];const out=[];
 const renderRes=()=>{if(!last.length){res.innerHTML='';return}
  const list=last.slice(0,shown);const groups=new Map();list.forEach(r=>{if(!groups.has(r[0]))groups.set(r[0],[]);groups.get(r[0]).push(r)});
  let h='';groups.forEach((rows,ci)=>{const c=DB.cats[ci];const total=last.filter(r=>r[0]===ci).length;
-  h+=`<div class="p-rg"><div class="p-rgh"><b>${escH(c[0])}</b><span>${total} ${total===1?'match':'matches'}</span><a href="#${c[2]}" class="p-rgl">About this catalogue</a></div><ul>`;
+  h+=`<div class="p-rg"><div class="p-rgh"><b>${escH(c[0])}</b><span>${total} ${total===1?'match':'matches'}</span><a href="#request" data-req="${c[2]}" class="p-rgl">Request this catalogue</a></div><ul>`;
   rows.forEach(r=>{const title=r[3]||r[4]||'Instrument';const sub=[r[3]&&r[4]?r[4]:'',r[5]].filter(Boolean).join(', ');
    const ks=r[6]?r[6].split(' '):[];const kt=ks.length?`<span class="p-rk">Cat. no. ${ks.slice(0,3).join(', ')}${ks.length>3?` and ${ks.length-3} more`:''}</span>`:'';
-   h+=`<li><div class="p-ri"><b>${escH(title)}</b>${sub?`<span>${escH(sub)}</span>`:''}${kt}</div><span class="p-rpg">Page ${escH(r[2]||r[1])}</span><a class="p-rp" href="#request" data-req="${c[2]}" aria-label="Request the ${escH(c[0])} catalogue">Request<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>`});
+   h+=`<li><div class="p-ri"><b>${escH(title)}</b>${sub?`<span>${escH(sub)}</span>`:''}${kt}</div><span class="p-rpg">Page ${escH(r[2]||r[1])}</span><button type="button" class="q-add" data-q="${escH(JSON.stringify({n:title,s:sub,k:r[6],c:c[0],p:r[2]||r[1]}))}">Add</button></li>`});
   h+='</ul></div>'});
  if(last.length>shown)h+=`<button type="button" class="p-rmore" id="prmore">Show more results (${last.length-shown} left)</button>`;
- h+=`<p class="p-rnote">Page numbers refer to the full catalogue, which we send on request. Veterinary, Post Mortem and Sterilization Baskets are image catalogues: see their previews or request them.</p>`;
- res.innerHTML=h;const m=$('prmore');if(m)m.addEventListener('click',()=>{shown+=40;renderRes()})};
+ h+=`<p class="p-rnote">Press Add to build a quote list and send it in one go. Page numbers refer to the full catalogue, which we send on request. Veterinary, Post Mortem and Sterilization Baskets are image catalogues: see their previews or request them.</p>`;
+ res.innerHTML=h;if(window.tmQuote)tmQuote.refresh(res);const m=$('prmore');if(m)m.addEventListener('click',()=>{shown+=40;renderRes()})};
 let tmr=0;
 const runSearch=()=>{const raw=q.value.trim();const t=norm(raw).split(' ').filter(Boolean);
  const nums=[],words=[];t.forEach(w=>{/^\d[\d ]*$/.test(w)?nums.push(w):words.push(stem(w))});

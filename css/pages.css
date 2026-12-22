@@ -26,7 +26,7 @@
 .g-vis .g-tag b{display:block;font-size:15px}
 .g-vis .g-tag i{flex:none;width:36px;height:36px;border-radius:11px;background:var(--org);display:grid;place-items:center;color:#1a0d00;font-style:normal;font-weight:700}
 .g-vis .g-live{position:absolute;left:16px;top:16px;display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(14,20,51,.55);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em}
-.g-vis .g-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff5a3c;box-shadow:0 0 0 3px rgba(255,90,60,.3);animation:gPulse 1.6s infinite}
+.g-vis .g-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--org)}
 @keyframes gPulse{50%{box-shadow:0 0 0 6px rgba(255,90,60,0)}}
 /* stats */
 .g-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:clamp(40px,6vw,72px);background:rgba(41,55,134,.14);border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(41,55,134,.14)}
