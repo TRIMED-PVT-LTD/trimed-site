@@ -822,3 +822,7 @@ picture.pi{display:contents}
 .ckb-a{display:flex;gap:8px}
 .ckb .btn{min-height:42px;padding:0 18px;font-size:14px}
 @media(max-width:600px){.ckb{left:10px;right:10px;bottom:84px;max-width:none}.ckb-a{width:100%}.ckb-a .btn{flex:1;justify-content:center}}
+/* email hand-over (js/mailer.js) */
+.tm-ws{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tm-w{display:inline-flex!important;align-items:center;width:auto!important;min-height:44px;padding:0 16px!important;border:0;border-radius:999px;background:var(--navy);color:#fff!important;font:600 14px "Instrument Sans",sans-serif!important;text-decoration:none!important;cursor:pointer}
+.tm-w:hover{background:var(--ink)}

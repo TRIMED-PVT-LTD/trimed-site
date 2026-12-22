@@ -126,11 +126,9 @@ addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{pas
 /* form */
 const v=id=>$(id).value.trim();
 $('qf').addEventListener('submit',e=>{e.preventDefault();const out=$('out');
- if(!v('qName')||!v('qMail')){out.className='out on';out.textContent='Please add your name and email.';return}
- const body=`Request for quotation\n\nName: ${v('qName')}\nCompany: ${v('qCo')}\nEmail: ${v('qMail')}\nCountry: ${v('qCountry')}\nNeed: ${v('qInt')}\n\nItems:\n${v('qItems')||'(none listed)'}\n\nMessage:\n${v('qMsg')}`;
- const mail='mailto:info@trimed-ltd.com?subject='+encodeURIComponent('Quote request from '+(v('qCo')||v('qName')))+'&body='+encodeURIComponent(body);
- location.href=mail;
- out.className='out on';out.innerHTML='<b>Your email app should now open with your request ready to send.</b> If it did not, write to <a href="mailto:info@trimed-ltd.com">info@trimed-ltd.com</a>.';
+ if(!v('qName')){out.className='out on';out.textContent='Please add your name.';return}
+ const body=`Request for quotation\n\nName: ${v('qName')}\nCompany: ${v('qCo')}\nCountry: ${v('qCountry')}\nNeed: ${v('qInt')}\n\nItems:\n${v('qItems')||'(none listed)'}\n\nMessage:\n${v('qMsg')}`;
+ out.className='out on';tmMail(out,'Quote request from '+(v('qCo')||v('qName')),body);
 });
 
 $('pills').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('pills').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('qInt').value=b.dataset.v});

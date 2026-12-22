@@ -165,3 +165,4 @@ body.p-nonav .p-nav{transform:translateY(-130%);opacity:0;pointer-events:none}
 .p-gdi nav a:hover{background:var(--org);color:#1a0d00}
 .p-gdi nav a.all{background:var(--navy);color:#fff}
 @media(max-width:860px){.p-gdi{grid-template-columns:1fr}}
+.p-rqok{display:block}.p-rqok::before{display:none}.p-rqok p{margin:4px 0 0}

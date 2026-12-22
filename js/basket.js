@@ -1,10 +1,10 @@
 /* Quote list: visitors collect instruments on any page and send one enquiry.
    The list lives only in this browser (localStorage "tm-quote") until it is sent.
-   Sending: FormSubmit to info@trimed-ltd.com, with the visitor's own email app as fallback.
+   Sending: js/mailer.js opens the visitor's own email account with the list filled in.
    Any element with class "q-add" and a data-q='{"n","s","k","c","p"}' attribute adds an instrument:
    n name, s size, k catalogue numbers (space separated), c catalogue, p printed page. */
 (()=>{
-const TO='info@trimed-ltd.com',ENDPOINT='https://formsubmit.co/ajax/'+TO,KEY='tm-quote',MAX=100;
+const TO='info@trimed-ltd.com',KEY='tm-quote',MAX=100;
 const el=(t,a,...kids)=>{const n=document.createElement(t);for(const k in a||{}){if(k==='text')n.textContent=a[k];else if(k in n&&k!=='list')n[k]=a[k];else n.setAttribute(k,a[k])}kids.forEach(k=>k&&n.append(k));return n};
 const str=(v,m)=>String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,m);
 const tidy=x=>({n:str(x.n,140),s:str(x.s,140),k:str(x.k,400),c:str(x.c,60),p:str(x.p,20),q:Math.min(99999,Math.max(1,parseInt(x.q,10)||1)),o:str(x.o,160)});
@@ -24,15 +24,14 @@ const list=el('ul',{className:'q-list'}),empty=el('p',{className:'q-empty',text:
 const manual=el('input',{type:'text',id:'q-man',placeholder:'For example 11-552-18',autocomplete:'off',maxLength:80});
 const manF=el('form',{className:'q-man'},el('label',{htmlFor:'q-man',text:'Add a catalogue number or instrument'}),el('div',{},manual,el('button',{type:'submit',className:'q-b2',text:'Add'})));
 const fld=(label,name,o)=>el('label',{text:label},el(o&&o.area?'textarea':'input',Object.assign({name,maxLength:o&&o.area?1500:160},o&&o.p)));
-const hp=fld('Leave empty','website',{p:{tabIndex:-1,autocomplete:'off'}});hp.className='q-hp';hp.setAttribute('aria-hidden','true');
 const err=el('p',{className:'q-err',hidden:true});err.setAttribute('role','alert');
-const send=el('button',{type:'submit',className:'btn o q-send',text:'Send quote request'});
-const pp=el('p',{className:'q-note',text:'Goes to our sales team at '+TO+'. '},el('a',{href:'privacy.html',text:'Privacy policy'}));
+const send=el('button',{type:'submit',className:'btn o q-send',text:'Continue to email'});
+const pp=el('p',{className:'q-note',text:'Opens an email to '+TO+' with your list filled in. You send it from your own address. '},el('a',{href:'privacy.html',text:'Privacy policy'}));
 const form=el('form',{className:'q-form',noValidate:true},
  el('h3',{text:'Your details'}),
  el('div',{className:'q-2'},fld('Your name','name',{p:{autocomplete:'name'}}),fld('Company','company',{p:{autocomplete:'organization'}})),
- el('div',{className:'q-2'},fld('Work email','email',{p:{type:'email',autocomplete:'email'}}),fld('Country','country',{p:{autocomplete:'country-name'}})),
- fld('Message (optional)','msg',{area:true,p:{rows:2}}),hp,err,send,pp);
+ el('div',{className:'q-2'},fld('Country','country',{p:{autocomplete:'country-name'}}),fld('Phone (optional)','phone',{p:{type:'tel',autocomplete:'tel'}})),
+ fld('Message (optional)','msg',{area:true,p:{rows:2}}),err,send,pp);
 const done=el('div',{className:'q-done',hidden:true,tabIndex:-1});done.setAttribute('role','status');
 const copy=el('button',{type:'button',className:'q-link',text:'Copy list'}),clear=el('button',{type:'button',className:'q-link',text:'Clear list'});
 const tools=el('div',{className:'q-tools'},copy,clear);
@@ -75,27 +74,12 @@ clear.addEventListener('click',()=>{items=[];save();draw();manual.focus()});
 const lines=()=>items.map((x,i)=>`${i+1}. ${x.n||'Cat. no. '+nums(x)}${x.n&&x.k?', cat. no. '+nums(x):''}${x.s?', '+x.s:''}${x.o?', wanted: '+x.o:many(x)?', size to be confirmed':''}, qty ${x.q}${x.c?` (${x.c}${x.p?', page '+x.p:''})`:''}`).join('\n');
 const toClip=async()=>{try{await navigator.clipboard.writeText(lines());return true}catch(e){return false}};
 copy.addEventListener('click',async()=>{const y=await toClip();copy.textContent=y?'Copied':'Copy failed';setTimeout(()=>copy.textContent='Copy list',1800)});
-const say=(h,t)=>{done.replaceChildren(el('b',{text:h}),el('p',{text:t}));done.hidden=false;done.focus();dlg.querySelector('.q-in').scrollTop=0};
-let busy=false;
-form.addEventListener('submit',async e=>{e.preventDefault();if(busy||!items.length)return;err.hidden=true;
- const v=k=>str(form.elements[k].value,k==='email'?160:200),bad=(m,k)=>{err.textContent=m;err.hidden=false;form.elements[k].focus()};
- if(v('website')){say('Thank you.','Your request has been received.');return}
- const miss=['name','company','email','country'].find(k=>!v(k));if(miss)return bad('Please fill in your name, company, work email and country.',miss);
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')))return bad('Please check your email address.','email');
- const n=items.length,msg=String(form.elements.msg.value||'').slice(0,1500);
- const data={_subject:`Quote request: ${n} instrument${n===1?'':'s'} (${v('company')})`,_template:'box',_captcha:'false',_replyto:v('email'),Name:v('name'),Company:v('company'),Email:v('email'),Country:v('country'),Instruments:lines(),Message:msg||'(none)'};
- busy=true;send.disabled=true;send.textContent='Sending';let sent=false;
- try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
-  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:ctl.signal});clearTimeout(t);
-  const j=await r.json().catch(()=>({}));sent=r.ok&&String(j.success)==='true'}catch(_){}
- busy=false;send.disabled=false;send.textContent='Send quote request';
- if(sent){let ok='';try{ok=localStorage.getItem('tm-consent')}catch(_){}if(ok==='granted'&&window.dataLayer)dataLayer.push({event:'quote_sent',quote_items:n});items=[];form.reset();save();
-  say('Thank you, your quote request has been sent.','Our sales team will reply by email. If you do not hear from us, write to '+TO+'.');draw();return}
- /* fallback: keep the list, copy it, and open the visitor's email app */
- const copied=await toClip();let body=`Name: ${data.Name}\nCompany: ${data.Company}\nCountry: ${data.Country}\n\n${data.Instruments}\n\n${msg}`;
- if(body.length>1500)body=copied?`Name: ${data.Name}\nCompany: ${data.Company}\nCountry: ${data.Country}\n\nPlease paste your copied instrument list here.\n\n${msg}`:body;
- const a=el('a',{href:`mailto:${TO}?subject=${encodeURIComponent(data._subject)}&body=${encodeURIComponent(body)}`});document.body.append(a);a.click();a.remove();
- say('Almost done.',`We could not send the form directly, so your email app should open with the request. ${copied?'Your list is also copied, ready to paste. ':''}If nothing opens, email the list to ${TO}. It stays saved here.`)});
+form.addEventListener('submit',e=>{e.preventDefault();if(!items.length)return;err.hidden=true;
+ const v=k=>str(form.elements[k].value,200),miss=['name','company','country'].find(k=>!v(k));
+ if(miss){err.textContent='Please fill in your name, company and country.';err.hidden=false;form.elements[miss].focus();return}
+ const n=items.length,msg=String(form.elements.msg.value||'').trim().slice(0,1500);
+ const text=`Please send us a quotation for:\n\n${lines()}\n\n${msg?msg+'\n\n':''}Name: ${v('name')}\nCompany: ${v('company')}\nCountry: ${v('country')}${v('phone')?'\nPhone: '+v('phone'):''}`;
+ dlg.querySelector('.q-in').scrollTop=0;tmMail(done,`Quote request: ${n} instrument${n===1?'':'s'} (${v('company')})`,text,'Your list stays saved here until you clear it.')});
 
 read();document.body.append(pill,live,dlg);paint();
 addEventListener('storage',e=>{if(e.key===KEY){read();paint();if(dlg.open)draw()}});
