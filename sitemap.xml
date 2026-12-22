@@ -50,7 +50,13 @@
     <image:image><image:loc>https://trimed-ltd.com/img/products/general.webp</image:loc></image:image>
     <image:image><image:loc>https://trimed-ltd.com/img/systems/chest-spreader.webp</image:loc></image:image>
     <image:image><image:loc>https://trimed-ltd.com/img/products/vats.webp</image:loc></image:image>
-    <image:image><image:loc>https://trimed-ltd.com/img/instruments/bone-cutter.webp</image:loc></image:image>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/rib-shears.webp</image:loc></image:image>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/bone-rongeur.webp</image:loc></image:image>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/artery-forceps.webp</image:loc></image:image>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/suction-tube.webp</image:loc></image:image>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/curette.webp</image:loc></image:image>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/speculum.webp</image:loc></image:image>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/debakey-forceps.webp</image:loc></image:image>
   </url>
   <url><loc>https://trimed-ltd.com/kerrison-rongeurs</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority>
     <image:image><image:loc>https://trimed-ltd.com/img/instruments/kerrison-rongeur.webp</image:loc></image:image>
@@ -65,14 +71,32 @@
     <image:image><image:loc>https://trimed-ltd.com/img/products/vats.webp</image:loc></image:image>
   </url>
   <url><loc>https://trimed-ltd.com/bone-rib-shears</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority>
-    <image:image><image:loc>https://trimed-ltd.com/img/instruments/bone-cutter.webp</image:loc></image:image>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/rib-shears.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://trimed-ltd.com/bone-rongeurs</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/bone-rongeur.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://trimed-ltd.com/artery-forceps</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/artery-forceps.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://trimed-ltd.com/suction-tubes</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/suction-tube.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://trimed-ltd.com/curettes</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/curette.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://trimed-ltd.com/surgical-specula</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/speculum.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://trimed-ltd.com/debakey-instruments</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/debakey-forceps.webp</image:loc></image:image>
   </url>
   <url><loc>https://trimed-ltd.com/manufacturing</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority>
     <image:image><image:loc>https://trimed-ltd.com/img/systems/cervical-retractor.webp</image:loc></image:image>
     <image:image><image:loc>https://trimed-ltd.com/img/systems/chest-spreader.webp</image:loc></image:image>
     <image:image><image:loc>https://trimed-ltd.com/img/products/vats.webp</image:loc></image:image>
     <image:image><image:loc>https://trimed-ltd.com/img/systems/implant-instruments.webp</image:loc></image:image>
-    <image:image><image:loc>https://trimed-ltd.com/img/instruments/bone-cutter.webp</image:loc></image:image>
+    <image:image><image:loc>https://trimed-ltd.com/img/instruments/rib-shears.webp</image:loc></image:image>
   </url>
   <url><loc>https://trimed-ltd.com/oem</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority>
     <image:image><image:loc>https://trimed-ltd.com/img/systems/chest-spreader.webp</image:loc></image:image>
@@ -109,9 +133,6 @@
     <image:image><image:loc>https://trimed-ltd.com/img/exhibitions/cmef-beijing-2026-3.webp</image:loc></image:image>
     <image:image><image:loc>https://trimed-ltd.com/img/exhibitions/cmef-beijing-2026-4.webp</image:loc></image:image>
     <image:image><image:loc>https://trimed-ltd.com/img/exhibitions/cmef-beijing-2026-5.webp</image:loc></image:image>
-    <image:image><image:loc>https://trimed-ltd.com/img/exhibitions/booth-display.webp</image:loc></image:image>
-    <image:image><image:loc>https://trimed-ltd.com/img/exhibitions/booth-team.webp</image:loc></image:image>
-    <image:image><image:loc>https://trimed-ltd.com/img/exhibitions/booth-japan.webp</image:loc></image:image>
   </url>
   <url><loc>https://trimed-ltd.com/contact</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority>
     <image:image><image:loc>https://trimed-ltd.com/img/team/gohar-iqbal.webp</image:loc></image:image>

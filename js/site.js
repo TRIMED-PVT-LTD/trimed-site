@@ -45,9 +45,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pt,.hs');if(b)a
 $('anN').addEventListener('click',()=>anGo((anI+1)%pts.length));$('anP').addEventListener('click',()=>anGo((anI+pts.length-1)%pts.length));$('anOv').addEventListener('click',()=>{anUser=true;clearTimeout(anT);setPt(-1,false)});
 
 const lz=$('lz'),lens=$('lens'),li=$('lzImg'),Z=2.4;
-lens.style.backgroundImage=`url(${li.getAttribute('src')})`;
+const lzBg=()=>{if(!lens.style.backgroundImage)lens.style.backgroundImage='url(img/instruments/bone-cutter-hd.webp)'};
 const mv=(cx,cy)=>{const r=li.getBoundingClientRect(),lr=lz.getBoundingClientRect(),x=cx-r.left,y=cy-r.top;if(x<0||x>r.width||y<-20||y>r.height+20){lz.classList.remove('on');return}lz.classList.add('on');const L=lens.offsetWidth/2;lens.style.left=(cx-lr.left)+'px';lens.style.top=(cy-lr.top)+'px';lens.style.backgroundSize=`${r.width*Z}px ${r.height*Z}px`;lens.style.backgroundPosition=`${-(x*Z-L)}px ${-(y*Z-L)}px`};
-lz.addEventListener('pointermove',e=>mv(e.clientX,e.clientY));lz.addEventListener('pointerdown',e=>mv(e.clientX,e.clientY));
+lz.addEventListener('pointerenter',lzBg);lz.addEventListener('touchstart',lzBg,{passive:true});lz.addEventListener('pointermove',e=>mv(e.clientX,e.clientY));lz.addEventListener('pointerdown',e=>mv(e.clientX,e.clientY));
 lz.addEventListener('pointerleave',()=>lz.classList.remove('on'));lz.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')lz.classList.remove('on')});
 
 const certs=[['mdr','EU MDR','Regulation (EU) 2017/745, Class Ir reusable devices','SGS Belgium NV, NB 1639','PK25/00000098','3 Jun 2030'],['iso13485','ISO 13485:2016','Medical devices quality management','SGS United Kingdom','PK25/00000064','14 Mar 2028'],['iso9001','ISO 9001:2015','Quality management systems','Intertek, UKAS','0206225','27 Feb 2028'],['ecrep','EU Authorised Rep.','EC REP agreement, registered with AEMPS (Spain)','CMC Medical Devices, Spain','ECREP20260415.6','4 Apr 2027'],['','US FDA','Registered establishment, Class I instruments','U.S. FDA','3008864554','Registered']];
