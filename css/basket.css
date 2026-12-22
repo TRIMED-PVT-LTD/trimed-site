@@ -26,7 +26,7 @@
 .q-q{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
 .q-dlg input,.q-dlg textarea{width:100%;min-height:46px;padding:10px 13px;border:1px solid #c9cde0;border-radius:12px;background:#fff;color:var(--ink);font:400 16px/1.4 "Instrument Sans",sans-serif;box-shadow:none}
 .q-dlg .q-q input{width:78px;min-height:40px;padding:6px 8px;text-align:center}
-.q-o{grid-column:1/-1}.q-dlg .q-o input{min-height:40px;padding:7px 12px;font-size:16px}
+.q-o{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-top:4px}.q-o>input,.q-o>select{flex:1 1 220px}.q-dlg select{width:100%;min-height:44px;padding:9px 38px 9px 12px;border:1px solid #c9cde0;border-radius:12px;color:var(--ink);font:400 16px/1.3 "Instrument Sans",sans-serif;appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 5l4 4 4-4' fill='none' stroke='%23293786' stroke-width='1.8'/%3E%3C/svg%3E") right 13px center/14px no-repeat}.q-i .q-no{color:var(--navy);font-weight:600}.q-dlg .q-o input{min-height:40px;padding:7px 12px;font-size:16px}
 .q-rm{width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--mute);font-size:21px;line-height:1;cursor:pointer}
 .q-rm:hover{background:#fdecea;color:#a3261b}
 .q-tools{display:flex;gap:18px;padding:6px 0 2px}

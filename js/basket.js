@@ -7,12 +7,12 @@
 const TO='info@trimed-ltd.com',KEY='tm-quote',MAX=100;
 const el=(t,a,...kids)=>{const n=document.createElement(t);for(const k in a||{}){if(k==='text')n.textContent=a[k];else if(k in n&&k!=='list')n[k]=a[k];else n.setAttribute(k,a[k])}kids.forEach(k=>k&&n.append(k));return n};
 const str=(v,m)=>String(v==null?'':v).replace(/\s+/g,' ').trim().slice(0,m);
-const tidy=x=>({n:str(x.n,140),s:str(x.s,140),k:str(x.k,400),c:str(x.c,60),p:str(x.p,20),q:Math.min(99999,Math.max(1,parseInt(x.q,10)||1)),o:str(x.o,160)});
+const tidy=x=>({n:str(x.n,140),s:str(x.s,140),k:str(x.k,1200),c:str(x.c,60),p:str(x.p,20),r:/^\d{2}-\d{3}-\d{2,3}$/.test(x.r||'')?x.r:'',q:Math.min(99999,Math.max(1,parseInt(x.q,10)||1)),o:str(x.o,160)});
 const id=x=>[x.c,x.p,x.n,x.k].join('|');
 let items=[];
 const read=()=>{try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');items=Array.isArray(a)?a.slice(0,MAX).map(tidy).filter(x=>x.n||x.k):[]}catch(e){items=[]}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}paint()};
-const nums=x=>{const a=x.k?x.k.split(' '):[];return a.length===2||a.length>3?`${a[0]} to ${a[a.length-1]}`:a.join(', ')};
+const nums=x=>{if(x.r)return x.r;const a=x.k?x.k.split(' '):[];return a.length>3?`${a[0]} to ${a[a.length-1]}`:a.join(', ')};
 const many=x=>x.k.split(' ').length>1;
 
 /* floating button */
@@ -49,10 +49,16 @@ function row(x){
  const rm=el('button',{type:'button',className:'q-rm',text:'\u00d7'});rm.setAttribute('aria-label','Remove '+(x.n||x.k));
  rm.addEventListener('click',()=>{items=items.filter(i=>i!==x);save();draw();(list.querySelector('.q-rm')||manual).focus()});
  const info=el('div',{className:'q-i'},el('b',{text:x.n||x.k}));
- if(x.n&&x.k)info.append(el('span',{text:'Cat. no. '+nums(x)}));
- const sub=[x.s,x.c&&(x.c+(x.p?', page '+x.p:''))].filter(Boolean).join(' \u00b7 ');if(sub)info.append(el('span',{text:sub}));
+ if(x.n)info.append(el('span',{className:'q-no',text:x.k?'Cat. no. '+nums(x):'Cat. no. not listed'}));
+ const sub=[x.s,x.c].filter(Boolean).join(' \u00b7 ');if(sub)info.append(el('span',{text:sub}));
  const li=el('li',{},info,el('label',{className:'q-q',text:'Qty'},qty),rm);
- if(many(x)){const o=el('input',{type:'text',value:x.o,maxLength:160,placeholder:'Which size or number?'});o.setAttribute('aria-label','Size or exact number for '+x.n);
+ if(many(x)){ /* let the buyer pick the exact catalogue number, and add more sizes of the same instrument */
+  const s=el('select',{},el('option',{value:'',text:'Choose the exact catalogue number'}),...x.k.split(' ').map(k=>el('option',{value:k,text:k,selected:k===x.r})));s.setAttribute('aria-label','Catalogue number for '+x.n);
+  s.addEventListener('change',()=>{x.r=s.value;const at=items.indexOf(x);save();draw();const n=list.children[at];if(n)n.querySelector('select').focus()});
+  const more=el('button',{type:'button',className:'q-link',text:'Add another size'});
+  more.addEventListener('click',()=>{if(items.length>=MAX)return;const at=items.indexOf(x)+1;items.splice(at,0,tidy({...x,r:'',o:'',q:1}));save();draw();list.children[at].querySelector('select').focus()});
+  li.append(el('div',{className:'q-o'},s,more))}
+ else if(!x.k&&x.c){const o=el('input',{type:'text',value:x.o,maxLength:160,placeholder:'Catalogue number or size, if you know it'});o.setAttribute('aria-label','Catalogue number or size for '+x.n);
   o.addEventListener('change',()=>{x.o=str(o.value,160);save()});li.append(el('div',{className:'q-o'},o))}
  return li}
 function draw(){list.replaceChildren(...items.map(row));empty.hidden=items.length>0||!done.hidden;tools.hidden=!items.length;form.hidden=!items.length}
@@ -71,7 +77,8 @@ manF.addEventListener('submit',e=>{e.preventDefault();const v=str(manual.value,8
  const isNo=/^\d{2}-\d/.test(v),x=tidy(isNo?{k:v.replace(/\s*,\s*/g,' ')}:{n:v});
  if(!items.some(i=>id(i)===id(x)))items.push(x);manual.value='';done.hidden=true;save();draw();manual.focus()});
 clear.addEventListener('click',()=>{items=[];save();draw();manual.focus()});
-const lines=()=>items.map((x,i)=>`${i+1}. ${x.n||'Cat. no. '+nums(x)}${x.n&&x.k?', cat. no. '+nums(x):''}${x.s?', '+x.s:''}${x.o?', wanted: '+x.o:many(x)?', size to be confirmed':''}, qty ${x.q}${x.c?` (${x.c}${x.p?', page '+x.p:''})`:''}`).join('\n');
+const lines=()=>items.map((x,i)=>{const no=x.k?'Cat. no. '+nums(x)+(many(x)&&!x.r?' (please advise on size)':''):'';
+ return `${i+1}. ${[no,x.n].filter(Boolean).join(', ')}${x.n&&!x.k&&x.c?` (${x.c}${x.o?', '+x.o:', catalogue number to be confirmed'})`:''}, qty ${x.q}`}).join('\n');
 const toClip=async()=>{try{await navigator.clipboard.writeText(lines());return true}catch(e){return false}};
 copy.addEventListener('click',async()=>{const y=await toClip();copy.textContent=y?'Copied':'Copy failed';setTimeout(()=>copy.textContent='Copy list',1800)});
 form.addEventListener('submit',e=>{e.preventDefault();if(!items.length)return;err.hidden=true;
