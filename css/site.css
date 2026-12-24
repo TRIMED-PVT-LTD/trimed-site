@@ -825,3 +825,7 @@ picture.pi{display:contents}
 .tm-w:hover{background:var(--ink)}
 
 .xp{display:contents}
+
+.exl .nm .lgo+span{margin-top:5px}
+.exl .nm .lgo{line-height:0;min-height:42px;display:flex;align-items:center}
+.exl .nm .lgo img{width:auto;max-width:100%;object-fit:contain;object-position:left center;display:block}
