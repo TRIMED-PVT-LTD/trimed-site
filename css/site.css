@@ -456,11 +456,8 @@ html:not(.js) .pl,.pl.gone{display:none}
 .exs figure::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,12,36,.45) 0%,transparent 22%,transparent 58%,rgba(8,12,36,.85) 100%);pointer-events:none}
 .exs figcaption{position:absolute;left:22px;bottom:22px;z-index:2;color:#fff;font-size:clamp(20px,2vw,28px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
 .exs figcaption small{display:block;margin-top:4px;font-size:13px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.78)}
-.exs .br{position:absolute;left:18px;right:18px;top:16px;z-index:2;display:flex;gap:5px}
-.exs .br i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
-.exs .br b{display:block;height:100%;width:0;background:#fff}
-.exs .br i.done b{width:100%}
-.exs .br i.run b{width:100%;transition:width var(--dur,5s) linear}
+.exs .br{position:absolute;left:22px;right:22px;top:18px;z-index:2;height:3px;border-radius:3px;background:rgba(255,255,255,.32);overflow:hidden}
+.exs .br b{display:block;width:100%;height:100%;border-radius:3px;background:#fff;transform:scaleX(.05);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .exs .ft{position:absolute;right:18px;bottom:18px;z-index:2;display:flex;align-items:center;gap:12px}
 .exs .cn{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
 .exs .nv{display:flex;gap:6px}
@@ -778,7 +775,7 @@ h1 em,h2 em{color:#e57200}
 .top{transition:translate .35s var(--e)}
 .cap{transition:background .3s,box-shadow .3s}
 .off .t,.off .g-lt,.spin.off .ring,.hs.off::after,.off .lv::before,.off .g-live::before,.mq.off .t{animation-play-state:paused!important}
-@media(max-width:980px){.cap,.hf .lv,.hch{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.top .cap{background:rgba(255,255,255,.97)}.hch{background:#fff}}
+@media(max-width:980px){.cap,.hf .lv,.hch{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.top .cap,.top.solid .cap{background:#fff}.hch{background:#fff}}
 @media(max-width:600px){.hf video{transition:opacity .8s var(--e);transform:none!important}}
 @media(max-width:1260px){.menu a{padding:10px 12px}}
 picture.pi{display:contents}
