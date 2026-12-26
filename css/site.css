@@ -367,7 +367,7 @@ html:not(.js) .pl,.pl.gone{display:none}
 .cpx li span{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin-top:2px}
 @media(max-width:900px){.oem .g{grid-template-columns:1fr}}
 @media(max-width:600px){.cpx{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cpx li{padding:14px}.cpx li b{font-size:14.5px}.cpx li span{font-size:12px}}
-.cg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
 .cc .ci{display:block;width:100%;aspect-ratio:1/1;border:0;padding:0;border-radius:4px;overflow:hidden;background:var(--soft);cursor:zoom-in;box-shadow:0 1px 0 var(--line),0 18px 40px -18px rgba(14,20,51,.35);transition:transform .6s var(--e),box-shadow .6s var(--e)}
 .cc .ci:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 1px 0 var(--line),0 30px 60px -20px rgba(14,20,51,.4)}
 .cc .ci img{width:100%;height:100%;object-fit:cover;object-position:top}
@@ -830,3 +830,18 @@ picture.pi{display:contents}
 .exl .nm .lgo{line-height:0;box-sizing:border-box;width:100%;max-width:122px;height:50px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e3e6f1;border-radius:11px}
 .exl .nm .lgo img{height:auto;display:block}
 @media(max-width:600px){.exl .nm .lgo{max-width:102px}}
+
+.rgh{margin:clamp(30px,3.4vw,48px) 0 16px;font-size:clamp(19px,1.7vw,24px)}
+.rg{list-style:none;margin:0 0 clamp(20px,2vw,28px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rg li{display:flex;gap:18px;align-items:stretch;padding:14px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.rg .rb{flex:0 0 96px;min-height:112px;display:grid;place-items:center;border-radius:12px;background:var(--navy);color:#fff;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.rg li:first-child .rb{font-size:26px}
+.rg li>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.rg h3{font-size:19px;margin:2px 0 0}
+.rg p{font-size:14px;line-height:1.45;color:var(--mute);margin:4px 0 10px}
+.rg dl{margin:auto 0 0;font-size:13.5px}
+.rg dl div{display:flex;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid var(--line)}
+.rg dt{color:var(--mute)}
+.rg dd{margin:0;font-weight:600;text-align:right}
+@media(max-width:980px){.rg{grid-template-columns:1fr}.rgh{margin-top:14px}}
+@media(max-width:600px){.rg li{gap:14px;padding:12px}.rg .rb{flex-basis:84px;font-size:13.5px}}
